@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% if usuario %} Editar Usuario: {{ usuario.username }} {% else %} Registrar Usuario {% endif %}</title>
+    <!-- 1. Enlace a la CDN de Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body class="bg-light">
+
+    <!-- Container para centrar y estructurar en pantalla -->
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-5">
+
+                <div class="card shadow-sm p-4">
+                    <!-- Título dinámico según el contexto -->
+                    <h2 class="card-title text-center mb-4 text-primary">
+                        {% if usuario %} Editar Usuario: {{ usuario.username }} {% else %} Registrar Usuario {% endif %}
+                    </h2>
+
+                    <!-- Ruta POST única unificada -->
+                    <form action="/guardar-usuario" method="POST">
+
+                        <!-- Campo: Nombre de Usuario -->
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Nombre de Usuario</label>
+                            <!-- Si hay usuario, se aplica 'readonly' para que no se pueda modificar, pero se envíe en el POST -->
+                            <input type="text" class="form-control {% if usuario %}bg-light text-muted{% endif %}"
+                                id="username" name="username" value="{{ usuario.username if usuario else '' }}" {% if
+                                usuario %} readonly {% else %} required autofocus {% endif %}
+                                placeholder="Nombre de usuario único o alias">
+                        </div>
+
+                        <!-- Campo: Contraseña (Solo se muestra y es obligatorio si es un registro nuevo) -->
+                        {% if not usuario %}
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Contraseña</label>
+                            <input type="password" class="form-control" id="password" name="password" required
+                                placeholder="Clave o contraseña segura">
+                        </div>
+                        {% endif %}
+
+                        <!-- Campo: Nombre Completo (Foco automático aquí si es edición) -->
+                        <div class="mb-3">
+                            <label for="fullname" class="form-label">Nombre Completo</label>
+                            <input type="text" class="form-control" id="fullname" name="fullname" required
+                                value="{{ usuario.fullname if usuario else '' }}" {% if usuario %} autofocus {% endif %}
+                                placeholder="Nombre completo del usuario">
+                        </div>
+
+                        <!-- Campo: Correo Electrónico -->
+                        <div class="mb-4">
+                            <label for="email" class="form-label">Correo Electrónico</label>
+                            <input type="email" class="form-control" id="email" name="email" required
+                                value="{{ usuario.email if usuario else '' }}" placeholder="ejemplo@correo.com">
+                        </div>
+
+                        <!-- Fila de Botones de Acción -->
+                        <div class="row g-2">
+                            <div class="col-6">
+                                <a href="/listar-usuarios"
+                                    class="btn btn-outline-secondary w-100 d-flex align-items-center justify-content-center gap-2">
+                                    Volver
+                                </a>
+                            </div>
+                            <div class="col-6">
+                                <button type="submit" class="btn btn-primary w-100">
+                                    {% if usuario %} Guardar Cambios {% else %} Registrar {% endif %}
+                                </button>
+                            </div>
+                        </div>
+
+                    </form>
+                </div>
+
+
+
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>

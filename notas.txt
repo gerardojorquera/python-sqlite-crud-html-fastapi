@@ -1,0 +1,9 @@
+# Instalar librerias o dependencias
+pip install -r requirements.txt
+
+# Probar o ejecutar la app:
+uvicorn main:app --reload
+
+*** Metodo para interactuar con el sitio **
+http://127.0.0.1:8000/ => Listado inicial
+http://127.0.0.1:8000/docs => FastAPI
