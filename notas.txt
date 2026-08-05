@@ -4,6 +4,11 @@ pip install -r requirements.txt
 # Probar o ejecutar la app:
 uvicorn main:app --reload
 
+El parámetro --reload es exclusivo para desarrollo local 
+(reinicia el servidor cuando cambias el código)
+ y consume demasiados recursos. En producción debes quitarlo. 
+ Además, debes configurar el puerto de forma dinámica para que Render pueda asignarlo.
+
 *** Metodo para interactuar con el sitio **
 http://127.0.0.1:8000/ => Listado inicial
 http://127.0.0.1:8000/docs => FastAPI
